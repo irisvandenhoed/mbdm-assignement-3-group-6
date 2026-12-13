@@ -21,8 +21,8 @@ Code for assignment 3, including setup, EV adoption, coordination traps and 2 po
 main file: 'group6assignment3.ipynb' - notebook with the full experiment
 3 parts:
 - part 1: setup of the model and baseline tipping analysis
-- part 2:
-- part 3:
+- part 2: ER and BA network analysis
+- part 3: Policy interventions
 
 supporting files:
 - 'ev_core' - Mesa + NetworkX model setup

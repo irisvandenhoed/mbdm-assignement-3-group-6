@@ -22,7 +22,7 @@ main file: 'group6assignment3.ipynb' - notebook with the full experiment
 3 parts:
 - part 1: setup of the model and baseline tipping analysis
 - part 2:
-- part 3:
+- part 3: policy experiment set-up and evaluation of infrastructure shock and targeted hub seeding across three sub-critical societies
 
 supporting files:
 - 'ev_core' - Mesa + NetworkX model setup
@@ -49,7 +49,39 @@ supporting files:
   - `collect_topology_comparison_trials(X0_frac, I0, n_trials=20, T=150, n_nodes=200, p=0.03, m=3, ...)`
   - `plot_topology_comparison(er_X, er_I, ba_X, ba_I, out_path=...)`
 - **Part 3 (Policies):**
-  - `policy_subsidy_factory(start, end, delta_a0=0.3, delta_beta_I=0.0)`
-  - `policy_infrastructure_boost_factory(start, boost=0.2, once=True)`
-  - `run_timeseries_trial(T=150, scenario_kwargs=..., seed=..., policy=...)` -> `(X_trace, I_trace, df)`
-  - `plot_intervention_comparison(baseline_X, intervention_X, policy_label=..., timing_window=..., out_path=...)`
+  - `run_ba_heatmap()` - BA tipping landscape using a 21x21 grid and 20 seeds per initial condition.
+  - `identify_candidates(heatmap_df)` - identification of eligible sub-critical initial conditions.
+  - `validate_selection(societies, candidate_df)` - validation of the three selected societies.
+  - `run_ensemble(scenario_kwargs, seeds, make_policy=None)` - stochastic simulations of adoption and infrastructure trajectories.
+  - `policy_infrastructure_boost_factory(start=0, boost=..., once=True)`
+  - `policy_hub_seeding_factory(start=0, fraction=...)`
+  - `evaluate_policy(...)` - intervention intensity sweep in increments of 0.05.
+  - `reliability_table(results)` - comparison of minimum tested intervention intensities within reliability intervals.
+  - `plot_policy_intensity(results, chosen)` - Figure 3.
+  - `plot_progression(name, results, traces, chosen)` - mean adoption and infrastructure trajectories for each society.
+  - `run_part3_policy_evaluation(societies, candidate_df)` - execution of the unforced baselines, policy interventions and comparative evaluation.
+
+  ## Part 3 experimental settings
+
+- network: Barabasi-Albert (`N=200`, `m=3`).
+- selected initial conditions `(X0, I0)`:
+  - society A: `(0.05, 0.35)`
+  - society B: `(0.10, 0.15)`
+  - society C: `(0.15, 0.05)`
+- BA tipping landscape: seeds 200-219.
+- saseline and policy experiments: seeds 250-269, shared across intervention intensities.
+- baseline validation: at least 90% complete extinction and at most 5% full coordination.
+- infrastructure shock: increase `I` at `t=0`, up to 0.80 or the feasible limit.
+- targeted hub seeding: convert the highest-degree remaining ICE agents at `t=0`.
+- each policy trial runs for 150 time steps.
+- each intensity sweep stops at the first tested intensity resulting in 20/20 successful trials, or at the feasible limit.
+- success is defined as full EV coordination at `T=150`.
+- saved BA heatmap results are reused if `plots/ba_heatmap_results.csv` exists. Delete this file to regenerate the heatmap when changing experimental settings.
+
+## Outputs
+
+- `figure3_policy_intensity.png`
+- `ba_selected_societies.png`
+- `progression_society_A.png`
+- `progression_society_B.png`
+- `progression_society_C.png`
